@@ -27,7 +27,7 @@
     shops.clearLayers();
     const col = mode === 'walk' ? 4 : 5;
     [...D.shops].sort((a, b) => (a[3] === COOK) - (b[3] === COOK) || FRESH.includes(a[3]) - FRESH.includes(b[3])).forEach(s => {
-      const on = s[col] <= time, pop = `<b>${esc(s[2] || s[3])}</b><p>${esc(s[3])}</p><p>${on ? `在${mode === 'walk' ? '走路' : '騎車'} ${s[col]} 分鐘範圍內` : '不在目前範圍內'}</p>`;
+      const on = s[col] <= time, pop = `<b>${esc(s[2] || s[3])}</b><p>${esc(s[3])}</p><p>${on ? `在${mode === 'walk' ? '走路' : '騎腳踏車'} ${s[col]} 分鐘範圍內` : '不在目前範圍內'}</p>`;
       if (s[3] === COOK) { const m = glyph([s[0], s[1], s[2] || s[3]], tri, pop); m.setOpacity(on ? 1 : .35); m.addTo(shops); }
       else if (FRESH.includes(s[3])) dot(s, K.fresh, 6, pop, { fillOpacity: on ? .95 : .25 }).addTo(shops);
       else dot(s, '#8b98a5', 3, pop, { weight: 0, fillOpacity: on ? .75 : .18 }).addTo(shops);
@@ -80,15 +80,15 @@
 
   const bar = (l, v, max, c, u = '') => `<div class="bar" title="${l}：${v}${u}"><span>${l}</span><i><u style="width:${100 * v / max}%;--c:${c}"></u></i><b>${f(v)}${u}</b></div>`;
   const update = fit => {
-    const c = D.counts[mode + time], z = D[mode][time], word = mode === 'walk' ? '走路' : '騎車';
+    const c = D.counts[mode + time], z = D[mode][time], word = mode === 'walk' ? '走路' : '騎腳踏車';
     [['mode', mode], ['time', String(time)]].forEach(([i, v]) => $(i).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === v)));
     iso.clearLayers(); const g = L.geoJSON(z.g, { pane: 'area', renderer: areaR, interactive: false, style: { color: '#1b64be', weight: 2, fillColor: '#84b9f3', fillOpacity: .22 } }).addTo(iso);
     village.bringToFront(); drawShops(); if (fit) map.fitBounds(g.getBounds(), { padding: [12, 12], animate: false });
     const v = [['便當自助餐', c[COOK], K.cooked], ['蔬果店', c['蔬果零售'], K.fresh], ['肉品水產', c['肉品水產零售'], K.fresh], ['超市', c['超級市場'], K.fresh], ['傳統市場', c._market, K.fresh]], mx = Math.max(...v.map(x => x[1]));
-    $('readout').innerHTML = `<div>${word} ${time} 分鐘內</div><div class="big">${f(c.total)} 家店</div><div class="bars">${v.map(x => bar(x[0], x[1], mx, x[2])).join('')}</div><p class="note">其餘是餐廳、飲料店、早餐店、超商等。超市依營業登記計算，和圖資 1 的列管超市不同。${mode === 'bike' ? '騎車範圍跨到新北市，但只計算臺北市的店，數字偏低；地圖只畫兩里附近的店。' : ''}</p>`;
+    $('readout').innerHTML = `<div>${word} ${time} 分鐘內</div><div class="big">${f(c.total)} 家店</div><div class="bars">${v.map(x => bar(x[0], x[1], mx, x[2])).join('')}</div><p class="note">其餘是餐廳、飲料店、早餐店、超商等。超市依營業登記計算，和圖資 1 的列管超市不同。${mode === 'bike' ? '騎腳踏車範圍跨到新北市，但只計算臺北市的店，數字偏低；地圖只畫兩里附近的店。' : ''}</p>`;
   };
   const seg = (id, items, cb) => items.forEach(([k, t]) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.textContent = t; b.onclick = () => { cb(k); update(true); }; $(id).append(b); });
-  seg('mode', [['walk', '走路'], ['bike', '騎車']], k => mode = k);
+  seg('mode', [['walk', '走路'], ['bike', '騎腳踏車']], k => mode = k);
   seg('time', [['5', '5 分'], ['10', '10 分'], ['15', '15 分']], k => time = +k);
   update(true);
 
@@ -102,5 +102,5 @@
   $('serve').textContent = Math.round(100 * D.cover.serve300 / D.cover.n) + '%';
   $('routes').tBodies[0].innerHTML = D.routes.map(r => `<tr><td>萬隆站到${r.to}</td><td class="n">${r.m} 公尺</td><td class="n">約 ${Math.round(r.min)} 分鐘</td><td class="n">${r.sw}%</td><td class="n">${r.pit} 處</td><td>${(r.sw < 40 ? '先確認哪些路段沒有實體人行道，再補畫標線' : '補上中斷的人行標線') + (r.pit ? '；檢查樹穴旁的路面' : '')}</td></tr>`).join('');
   $('cand').tBodies[0].innerHTML = D.cand.map(c => { const s = D.sites.find(x => x[2] === c['名稱']); return `<tr${s ? ' class="pick"' : ''}><td>${c['排名']}. ${c['名稱']}${s ? `（入選 ${s[3]}）` : ''}</td><td class="n">${c['總分'].toFixed(1)}</td><td class="n">${c['服務門牌']}</td><td class="n">${c['距自助餐']} 公尺</td><td class="n">${c['距YouBike']} 公尺</td><td class="n">${c['樹穴數']}</td></tr>`; }).join('');
-  $('shots').innerHTML = ['研究範圍與人口', '走路 15 分鐘內的買菜與熟食店家', '步行等時圈', '騎車等時圈', '買菜路線、人行道與樹穴', '候選地點評分'].map((t, i) => `<figure><a href="maps/map${i + 1}.png"><img src="maps/map${i + 1}.png" alt="QGIS 地圖：${t}" loading="lazy" width="1637" height="1158"></a><figcaption>圖 ${i + 1}　${t}</figcaption></figure>`).join('');
+  $('shots').innerHTML = ['研究範圍與人口', '走路 15 分鐘內的買菜與熟食店家', '步行等時圈', '騎腳踏車等時圈', '買菜路線、人行道與樹穴', '候選地點評分'].map((t, i) => `<figure><a href="maps/map${i + 1}.png"><img src="maps/map${i + 1}.png" alt="QGIS 地圖：${t}" loading="lazy" width="1637" height="1158"></a><figcaption>圖 ${i + 1}　${t}</figcaption></figure>`).join('');
 })();
