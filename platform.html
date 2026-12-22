@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地圖平台｜下班後的 15 分鐘</title>
+<meta name="description" content="十項圖資、步行與騎車等時圈，以及三個晚餐友善方案地點。">
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<nav class="nav" aria-label="主選單"><div class="wrap">
+  <a class="brand" href="index.html">下班後的 15 分鐘</a>
+  <a href="index.html">首頁</a><a href="platform.html" aria-current="page">地圖平台</a><a href="reflection.html">心得</a>
+</div></nav>
+
+<main id="main">
+<section style="padding-top:36px"><div class="wrap">
+  <h1 style="font-size:clamp(1.7rem,4vw,2.5rem)">15 分鐘內，買得到什麼？</h1>
+  <p class="lead">從捷運萬隆站出發。切換交通方式和時間，看範圍內的店家怎麼變化。</p>
+  <div class="mapgrid">
+    <div class="side">
+      <h3>交通方式</h3><div class="seg" id="mode" role="group" aria-label="交通方式"></div>
+      <h3>時間</h3><div class="seg" id="time" role="group" aria-label="時間"></div>
+      <div class="readout" id="readout" aria-live="polite"></div>
+      <h3>十項圖資</h3><div id="layers"></div>
+      <h3>分析成果</h3><div id="layers2"></div>
+    </div>
+    <div id="map" role="application" aria-label="互動地圖"></div>
+  </div>
+  <p class="note" id="ybnote">YouBike 目前顯示 2026 年 12 月 22 日的站點資料。</p>
+</div></section>
+
+<section id="data"><div class="wrap">
+  <h2>十項圖資告訴我們什麼</h2>
+  <p>「兩里內」是萬隆里加萬祥里。「1 公里內」是從里界往外 1 公里的直線範圍，包含兩里內。</p>
+  <div class="scroll"><table id="tbl"><thead><tr><th>圖資</th><th class="n">兩里內</th><th class="n">1 公里內</th><th>發現</th><th>用在哪裡</th><th>來源</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section id="plan"><div class="wrap">
+  <h2>改善方案：晚餐三站</h2>
+  <p class="lead">不蓋新市場，而是在下班路線上，補足傍晚買得到的菜和有蔬菜的熟食。</p>
+  <div class="stops">
+    <div class="stop"><div class="tag">A</div>
+      <div><h3>萬和1號公園：傍晚行動買菜車</h3><p>平日 17:30 到 19:30 定點停靠，賣小包裝蔬菜、肉類和雞蛋，也賣燙青菜等蔬菜熟食。晚到的人可以先用手機預留。</p></div>
+      <div><b>為什麼選這裡</b><ul id="whyA"></ul><p class="note">回應受訪者 A：下班後品項賣完、要排隊。</p></div></div>
+    <div class="stop"><div class="tag">B</div>
+      <div><h3>萬有2號公園：蔬菜熟食攤</h3><p>邀請附近自助餐店輪流設攤，蔬菜秤重計價，每天換菜色。店家多一個銷售點，家長不用擠進同一家店。</p></div>
+      <div><b>為什麼選這裡</b><ul id="whyB"></ul><p class="note">回應受訪者 B、C：外食蔬菜少、菜色容易吃膩。</p></div></div>
+    <div class="stop"><div class="tag">C</div>
+      <div><h3>捷運萬隆站周邊：生鮮取物櫃</h3><p>白天下單，傍晚出站就取貨。冷藏櫃旁標示最近的 YouBike 站，重物可以放車籃載回家。</p></div>
+      <div><b>為什麼選這裡</b><ul id="whyC"></ul><p class="note">回應受訪者 D：食材重、排隊久。</p></div></div>
+  </div>
+
+  <h3 style="margin-top:28px">做了之後，差多少？</h3>
+  <p>兩里內門牌，直線 150 公尺內有便當自助餐或蔬菜熟食攤的比例：</p>
+  <div class="bars" id="after"></div>
+  <p class="note">A 站算進來，是因為買菜車也賣燙青菜等熟食。這裡只計算便當自助餐，不含麵店和餐廳。</p>
+  <p>A、B 兩站的直線 300 公尺內，涵蓋兩里內 <span id="serve"></span> 的門牌。</p>
+
+  <h3 style="margin-top:32px">從萬隆站走過去，路好走嗎？</h3>
+  <div class="scroll"><table id="routes"><thead><tr><th>路線</th><th class="n">距離</th><th class="n">步行時間</th><th class="n">沿線有標線型人行道</th><th class="n">沿線樹穴</th><th>建議</th></tr></thead><tbody></tbody></table></div>
+  <p class="note">這裡只計算畫在路面上的標線型人行道，不含有高低差的實體人行道，所以 0% 不等於沒有人行道，要到現場確認。</p>
+
+  <h3 style="margin-top:32px">地點是怎麼選出來的</h3>
+  <p>走路 10 分鐘內的公園和宮廟都列為候選，滿分 100 分：附近門牌數 35 分、離現有自助餐多遠 25 分、離 YouBike 多近 20 分、周邊標線型人行道 10 分、樹穴少 10 分。為了服務不同方向的住戶，入選地點之間至少相距 300 公尺，因此第 2 名的萬和2號公園（離第 1 名約 113 公尺）沒有入選。取物櫃設在車站，不參加評分。</p>
+  <div class="scroll"><table id="cand"><thead><tr><th>候選地點</th><th class="n">總分</th><th class="n">300 公尺內門牌</th><th class="n">離自助餐</th><th class="n">離 YouBike</th><th class="n">100 公尺內樹穴</th></tr></thead><tbody></tbody></table></div>
+  <p class="note">權重是我們依訪談內容自己訂的，換一組權重，名次可能不同。實際設攤前，還要確認公園使用申請、攤車停放空間、用電和垃圾處理。</p>
+</div></section>
+
+<section id="maps"><div class="wrap">
+  <h2>QGIS 分析地圖</h2>
+  <p>以下六張圖由 QGIS 專案直接輸出，點圖可以看大圖。</p>
+  <div class="shots" id="shots"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><p>資料來源：政府資料開放平臺（政府資料開放授權條款第 1 版）、OpenStreetMap 貢獻者、國土測繪中心。等時圈與步行路線使用 Valhalla 計算。</p></div></footer>
+<script src="lib/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="platform.js"></script>
+</body>
+</html>

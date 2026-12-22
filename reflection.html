@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>心得｜下班後的 15 分鐘</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<nav class="nav" aria-label="主選單"><div class="wrap">
+  <a class="brand" href="index.html">下班後的 15 分鐘</a>
+  <a href="index.html">首頁</a><a href="platform.html">地圖平台</a><a href="reflection.html" aria-current="page">心得</a>
+</div></nav>
+<main id="main">
+<section><div class="wrap">
+  <h1 style="font-size:clamp(1.7rem,4vw,2.5rem)">心得</h1>
+  <!-- 組員請把下面兩個虛線框換成自己的文字 -->
+  <div class="todo"><h3>組員一的心得（待填寫）</h3><p>可以寫：訪談前後，你對「十五分鐘城市」的想法有什麼改變？哪一位受訪者的話讓你印象最深？</p></div>
+  <div class="todo"><h3>組員二的心得（待填寫）</h3><p>可以寫：做 GIS 分析時，哪個結果和你原本想的不一樣？如果再做一次，你會補什麼資料？</p></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>這次學到的三件事</h2>
+  <h3 style="margin-top:20px">假設需要被訪談檢驗</h3>
+  <p>我們原本以為附近缺少買菜的地方。訪談後才發現，多數人覺得店家夠多，缺的是下班時段的選擇和有蔬菜的熟食。</p>
+  <h3 style="margin-top:20px">圖資多，不代表看見全部</h3>
+  <p>地圖能算出有幾家店、離家多遠，卻看不出傍晚還剩什麼菜、要排多久。這些要靠訪談和實地觀察補上。</p>
+  <h3 style="margin-top:20px">分析也可以推翻想法</h3>
+  <p>我們原本想用宮廟廣場辦傍晚市集。評分後，走路 10 分鐘內唯一的宮廟排在最後，所以改選公園。</p>
+</div></section>
+
+<section id="limits"><div class="wrap">
+  <h2>資料限制</h2>
+  <ul>
+    <li><b>時段：</b>圖資沒有營業時間、缺貨和排隊資訊。「下班買不到」目前根據訪談，還需要傍晚實地記錄。</li>
+    <li><b>市場：</b>市場處資料顯示走路 10 分鐘內沒有傳統市場，但有受訪者提到住家附近有小市場。我們查過民有市場名冊，走路 15 分鐘內也沒有列入，需要實地確認。</li>
+    <li><b>店家：</b>營業登記地址不一定是實際店面，也可能已經停業。沒有登記的攤販不在資料裡。店家細類是我們依行業代號和店名分的。</li>
+    <li><b>範圍：</b>等時圈只從萬隆站出發，住在不同位置的人結果會不同。這裡使用 Valhalla 計算，和學習單草稿使用的 openrouteservice 不同，走路範圍的店家數略有差異，騎車範圍則差很多（例如騎車 15 分鐘是 5,631 家，草稿是 6,990 家），引用時要註明用哪一種工具。</li>
+    <li><b>距離：</b>「150 公尺內」「300 公尺內」是直線距離，實際走路會更遠。</li>
+    <li><b>路面：</b>有樹穴不代表路面一定不平，只能當作優先檢查的位置。</li>
+    <li><b>人行道：</b>「標線型人行道」原始圖資混有其他路面標線。我們只採用代碼 21，因為只有這個代碼有人行道編號，形狀也符合。這是我們的判斷，官方代碼表還沒找到。這份圖資也不包含實體人行道。</li>
+    <li><b>訪談：</b>只有 5 位受訪者，不能代表所有家長。</li>
+  </ul>
+
+  <h2 style="margin-top:48px">資料來源</h2>
+  <ul>
+    <li>十項圖資：政府資料開放平臺，2026 年 12 月 22 日下載，依政府資料開放授權條款第 1 版使用。各項連結列在<a href="platform.html#data">地圖平台</a>。</li>
+    <li>輔助資料：<a href="https://data.gov.tw/dataset/155472">臺北市門牌位置數值資料</a>（地址對座標）、<a href="https://data.gov.tw/dataset/132159">臺北市民有市場</a>（核對市場）。</li>
+    <li>路網：© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap 貢獻者</a>。底圖：<a href="https://maps.nlsc.gov.tw/">國土測繪中心</a>。</li>
+    <li>工具：QGIS 3.44、qgis-mcp、Valhalla、Leaflet。網站與分析流程由 AI（Claude）協助製作。</li>
+  </ul>
+</div></section>
+</main>
+<footer><div class="wrap"><p>「空間科技永續」課程期末作業。受訪者均以代稱呈現。</p></div></footer>
+</body>
+</html>
