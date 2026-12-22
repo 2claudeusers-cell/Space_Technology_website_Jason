@@ -11,13 +11,19 @@
 <a class="skip" href="#main">跳到主要內容</a>
 <nav class="nav" aria-label="主選單"><div class="wrap">
   <a class="brand" href="index.html">下班後的 15 分鐘</a>
-  <a href="index.html" aria-current="page">首頁</a><a href="platform.html">地圖平台</a><a href="reflection.html">心得</a>
+  <a href="index.html" aria-current="page">首頁</a><a href="platform.html">地圖平臺</a><a href="reflection.html">心得</a>
 </div></nav>
 
 <header class="hero"><div class="wrap">
-  <h1>店很多，下班後卻不好買晚餐</h1>
-  <p>臺北市文山區萬隆里、萬祥里，從捷運萬隆站走路 15 分鐘內有 <b data-v="shops15"></b> 家餐飲與食品店。我們訪問 5 位高中生的在職家長，想知道為什麼晚餐還是讓人傷腦筋。</p>
-  <a class="go" href="platform.html">打開互動地圖</a>
+  <div class="herogrid">
+    <div>
+      <span class="badge">空間科技永續期末專題｜李傑、許博渭</span>
+      <h1>店很多，下班後卻不好買晚餐</h1>
+      <p>臺北市文山區萬隆里、萬祥里，從捷運萬隆站走路 15 分鐘內有 <b data-v="shops15"></b> 家餐飲與食品店。我們訪問 5 位高中生的在職家長，想知道為什麼晚餐還是讓人傷腦筋。</p>
+      <div class="cta"><a class="go" href="platform.html">打開地圖平臺</a><a class="ghost" href="#features">看看可以做什麼 ↓</a></div>
+    </div>
+    <a class="preview" href="platform.html"><img src="maps/map2.png" alt="走路 15 分鐘內的買菜與熟食店家地圖，點一下打開地圖平臺" width="1637" height="1157"></a>
+  </div>
   <ol class="route" aria-label="在職家長下班後的共同路線">
     <li><b>離開公司</b></li>
     <li><b>回到萬隆</b></li>
@@ -28,6 +34,17 @@
 </div></header>
 
 <main id="main">
+<section id="features"><div class="wrap">
+  <h2>地圖平臺可以做什麼</h2>
+  <p class="lead">不同情境，看到不同的地圖。</p>
+  <div class="cards">
+    <a class="card" href="platform.html"><span class="k">情境</span><h3>換一個情境，換一張地圖</h3><p>下班走路買菜、買有蔬菜的熟食、騎腳踏車去市場、看晚餐三站，按一下就切換好圖層。</p></a>
+    <a class="card" href="platform.html"><span class="k">等時圈</span><h3>走路和騎腳踏車 5、10、15 分鐘</h3><p>從捷運萬隆站出發，切換交通方式和時間，看範圍內的店家數量怎麼變化。</p></a>
+    <a class="card" href="platform.html#data"><span class="k">圖資</span><h3>十項政府開放圖資</h3><p>超市、傳統市場、店家、YouBike、人行道、樹穴、公園等，都可以自己開關。</p></a>
+    <a class="card" href="platform.html#plan"><span class="k">方案</span><h3>晚餐三站</h3><p>用選點評分找出三個地點，補上傍晚買得到的菜和有蔬菜的熟食。</p></a>
+  </div>
+</div></section>
+
 <section id="see"><div class="wrap">
   <h2>看見：對象與困境</h2>
   <p class="lead">我們在 2026 年 12 月訪問了 5 位家長。他們住在萬隆里或萬祥里，孩子讀高中，自己白天上班。以下用受訪者 A 到 E 代稱，內容是訪談重點整理，不是逐字引用。</p>
@@ -102,7 +119,15 @@
   <p>以兩里內 <span data-v="doors"></span> 個門牌位置計算，直線 150 公尺內幾乎都有買菜的店，但有便當自助餐的比例明顯較低。</p>
   <div class="bars" id="cover"></div>
   <p>所以我們要處理兩種不同的問題。買菜的店夠近，困難在<strong>傍晚的時段和提重物</strong>，由方案 A、C 處理。有蔬菜的熟食則是<strong>種類和地點都不夠</strong>，由方案 B 處理。</p>
-  <p><a href="platform.html">到地圖平台看分析結果和改善方案</a></p>
+  <p><a href="platform.html">到地圖平臺看分析結果和改善方案</a></p>
+</div></section>
+<section id="faq"><div class="wrap">
+  <h2>常見問題</h2>
+  <details><summary>資料從哪裡來？</summary><p>十項圖資都來自政府資料開放平臺，在 2026 年 12 月 22 日下載。底圖是國土測繪中心的電子地圖。各項圖資的來源連結放在地圖平臺的表格裡。</p></details>
+  <details><summary>等時圈是怎麼算的？</summary><p>用 QGIS 的 ORS Tools 外掛，從捷運萬隆站出發，算出走路和騎腳踏車 5、10、15 分鐘到得了的範圍。住在里內不同位置的人，結果會不一樣。</p></details>
+  <details><summary>為什麼騎腳踏車的店家數是「至少」？</summary><p>騎腳踏車 15 分鐘的範圍有一部分在新北市，我們只整理了臺北市的資料，所以實際的數量會更多。</p></details>
+  <details><summary>地圖上的店現在都有開嗎？</summary><p>不一定。店家來自營業（稅籍）登記，登記的地址不一定是實際店面，我們也沒有實地確認。圖資沒有營業時間，看不出下班時段有沒有開。</p></details>
+  <details><summary>晚餐三站已經有了嗎？</summary><p>還沒有。這是我們提出的建議方案，設置前還要到現場確認。</p></details>
 </div></section>
 </main>
 

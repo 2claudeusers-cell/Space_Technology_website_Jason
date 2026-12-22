@@ -94,10 +94,10 @@ tr.pick td:first-child{box-shadow:inset 4px 0 var(--plan);padding-left:12px}
 
 /* 平台 */
 .mapgrid{display:grid;grid-template-columns:330px 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:20px}
-.side{padding:18px;background:var(--panel);overflow:auto;max-height:720px;font-size:.93rem}
+.side{padding:18px;background:var(--panel);overflow:auto;max-height:max(720px,calc(100vh - 150px));font-size:.93rem}
 .side h3{font-size:1rem;margin:16px 0 8px}
 .side h3:first-child{margin-top:0}
-#map{height:720px;background:#e9edf0;z-index:0}
+#map{height:max(720px,calc(100vh - 150px));background:#e9edf0;z-index:0}
 .lay{display:grid;grid-template-columns:20px 18px 1fr;gap:8px;align-items:start;padding:5px 0;cursor:pointer;line-height:1.45}
 .lay input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--night)}
 .sw{width:14px;height:14px;margin-top:4px;border-radius:50%;background:var(--c)}
@@ -155,3 +155,24 @@ footer p{max-width:60em}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.nav{position:static}section{padding:24px 0;break-inside:auto}}
+
+/* 首頁開頭與功能介紹（參考情境式地圖網站的版面） */
+.herogrid{display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:center}
+.badge{display:inline-block;border:1px solid #ffffff55;border-radius:999px;padding:4px 14px;font-size:.88rem;color:#d3dbe8;margin-bottom:16px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;align-items:center}
+.hero .cta a.go{margin-top:0;padding:12px 24px;border-radius:999px}
+.hero a.ghost{color:#fff;text-decoration:none;border:1px solid #ffffff80;border-radius:999px;padding:11px 22px;font-weight:700}
+.hero a.ghost:hover{background:#ffffff1a}
+.preview{display:block;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px #0008;border:1px solid #ffffff30;background:#fff}
+.preview img{display:block;width:100%;height:auto}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}
+.card{display:block;border:1px solid var(--line);border-radius:12px;padding:20px;text-decoration:none;color:var(--ink);background:#fff}
+.card:hover{border-color:var(--ink);box-shadow:0 6px 18px #17212b14}
+.card .k{display:inline-block;background:var(--panel);border-radius:999px;padding:2px 12px;font-size:.85rem;color:var(--ink2);margin-bottom:10px}
+.card p{font-size:.95rem;color:var(--ink2);margin:.5em 0 0}
+#faq details{border-bottom:1px solid var(--line);padding:14px 0}
+#faq summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+#faq details p{margin:.6em 0 0;color:var(--ink2)}
+#scene button{font-size:.9rem;padding:6px 10px}
+@media(max-width:860px){.herogrid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}}

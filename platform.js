@@ -60,11 +60,13 @@
   const cand = group(D.cand, c => dot([...c.p], '#f2a600', 7, `<b>第 ${c['排名']} 名 ${esc(c['名稱'])}</b><p>${c['總分']} 分</p>`, { color: K.ink }));
   const LAY2 = [['建議方案地點', '', K.plan, plan, 1], ['買菜路線', 'sq', K.plan, routes, 1], ['候選地點評分', '', '#f2a600', cand, 0], ['等時圈', 'sq', '#84b9f3', iso, 1]];
 
+  const SETS = [];
   const row = (box, html, sw, c, ly, on, cb) => {
     const l = document.createElement('label'); l.className = 'lay';
     l.innerHTML = `<input type="checkbox"${on ? ' checked' : ''}><span class="sw ${sw}" style="--c:${c}"></span><span>${html}</span>`;
     const set = v => { v ? ly.addTo(map) : ly.remove(); if (v && cb) cb(); };
     l.firstChild.onchange = e => set(e.target.checked); box.append(l); set(on);
+    SETS.push(v => { l.firstChild.checked = v; set(v); });
   };
   let live = false;
   const loadLive = async () => {
@@ -87,7 +89,18 @@
     const v = [['便當自助餐', c[COOK], K.cooked], ['蔬果店', c['蔬果零售'], K.fresh], ['肉品水產', c['肉品水產零售'], K.fresh], ['超市', c['超級市場'], K.fresh], ['傳統市場', c._market, K.fresh]], mx = Math.max(...v.map(x => x[1]));
     $('readout').innerHTML = `<div>${word} ${time} 分鐘內</div><div class="big">${f(c.total)} 家店</div><div class="bars">${v.map(x => bar(x[0], x[1], mx, x[2])).join('')}</div><p class="note">其餘是餐廳、飲料店、早餐店、超商等。超市依營業登記計算，和圖資 1 的列管超市不同。${mode === 'bike' ? '騎腳踏車範圍跨到新北市，但只計算臺北市的店，數字偏低；地圖只畫兩里附近的店。' : ''}</p>`;
   };
-  const seg = (id, items, cb) => items.forEach(([k, t]) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.textContent = t; b.onclick = () => { cb(k); update(true); }; $(id).append(b); });
+  // 情境：[名稱, 交通方式, 時間, 開啟的圖層（0 到 9 是十項圖資，10 方案地點，11 買菜路線，12 候選地點，13 等時圈）, 說明]
+  const SC = [
+    ['下班走路買菜', 'walk', 10, [0, 1, 2, 4, 9, 13], '走路 10 分鐘內的超市、傳統市場和店家。藍色圓點是蔬果、肉品水產和超市。'],
+    ['買有蔬菜的熟食', 'walk', 10, [2, 4, 9, 10, 11, 13], '橘色三角形是便當自助餐。紅色 A、B、C 是我們建議補上的晚餐三站。'],
+    ['騎腳踏車去市場', 'bike', 10, [0, 1, 3, 4, 9, 13], '騎腳踏車 10 分鐘內的傳統市場、超市和 YouBike 站。'],
+    ['看晚餐三站', 'walk', 10, [4, 7, 9, 10, 11, 12], '候選地點的評分、入選的三站，以及從萬隆站走過去的路線。']
+  ];
+  const clearScene = () => $('scene').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', false));
+  SC.forEach(sc => { const b = document.createElement('button'); b.type = 'button'; b.textContent = sc[0]; b.setAttribute('aria-pressed', false);
+    b.onclick = () => { mode = sc[1]; time = sc[2]; SETS.forEach((fn, i) => fn(sc[3].includes(i))); update(true); clearScene(); b.setAttribute('aria-pressed', true); $('scenenote').textContent = sc[4]; };
+    $('scene').append(b); });
+  const seg = (id, items, cb) => items.forEach(([k, t]) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.textContent = t; b.onclick = () => { cb(k); update(true); clearScene(); }; $(id).append(b); });
   seg('mode', [['walk', '走路'], ['bike', '騎腳踏車']], k => mode = k);
   seg('time', [['5', '5 分'], ['10', '10 分'], ['15', '15 分']], k => time = +k);
   update(true);

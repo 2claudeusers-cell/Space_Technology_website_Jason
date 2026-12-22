@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>地圖平台｜下班後的 15 分鐘</title>
+<title>地圖平臺｜下班後的 15 分鐘</title>
 <meta name="description" content="十項圖資、步行與騎腳踏車等時圈，以及三個晚餐友善方案地點。">
 <link rel="stylesheet" href="lib/leaflet.css">
 <link rel="stylesheet" href="style.css">
@@ -12,7 +12,7 @@
 <a class="skip" href="#main">跳到主要內容</a>
 <nav class="nav" aria-label="主選單"><div class="wrap">
   <a class="brand" href="index.html">下班後的 15 分鐘</a>
-  <a href="index.html">首頁</a><a href="platform.html" aria-current="page">地圖平台</a><a href="reflection.html">心得</a>
+  <a href="index.html">首頁</a><a href="platform.html" aria-current="page">地圖平臺</a><a href="reflection.html">心得</a>
 </div></nav>
 
 <main id="main">
@@ -21,6 +21,8 @@
   <p class="lead">從捷運萬隆站出發。切換交通方式和時間，看範圍內的店家怎麼變化。</p>
   <div class="mapgrid">
     <div class="side">
+      <h3>情境</h3><div class="seg" id="scene" role="group" aria-label="情境"></div>
+      <p class="note" id="scenenote">選一個情境，地圖會切換好交通方式、時間和圖層。</p>
       <h3>交通方式</h3><div class="seg" id="mode" role="group" aria-label="交通方式"></div>
       <h3>時間</h3><div class="seg" id="time" role="group" aria-label="時間"></div>
       <div class="readout" id="readout" aria-live="polite"></div>
