@@ -97,7 +97,7 @@
   const why = c => [`候選地點第 ${c['排名']} 名，${c['總分']} 分`, `300 公尺內有 ${c['服務門牌']} 個兩里內門牌`, `離最近的 YouBike 站約 ${c['距YouBike']} 公尺`, `離最近的便當自助餐約 ${c['距自助餐']} 公尺`];
   const li = a => a.map(x => `<li>${x}</li>`).join('');
   $('whyA').innerHTML = li(why(A)); $('whyB').innerHTML = li(why(B));
-  $('whyC').innerHTML = li(['在兩里交界，是搭捷運下班的出站點', `走路 5 分鐘內有 ${D.counts.walk5._youbike} 個 YouBike 站`, 'A、B 兩站走路都在 6 分鐘內']);
+  $('whyC').innerHTML = li(['在兩里交界，是搭捷運下班的出站點', `走路 5 分鐘內有 ${D.counts.walk5._youbike} 個 YouBike 站`, 'A、B 兩站走路都在 7 分鐘內']);
   $('after').innerHTML = bar('現況', D.cover.cooked[150], 100, '#8b98a5', '%') + bar('只加 B 站', D.cover.afterB[150], 100, K.cooked, '%') + bar('加上 A、B 兩站', D.cover.after[150], 100, K.cooked, '%');
   $('serve').textContent = Math.round(100 * D.cover.serve300 / D.cover.n) + '%';
   $('routes').tBodies[0].innerHTML = D.routes.map(r => `<tr><td>萬隆站到${r.to}</td><td class="n">${r.m} 公尺</td><td class="n">約 ${Math.round(r.min)} 分鐘</td><td class="n">${r.sw}%</td><td class="n">${r.pit} 處</td><td>${(r.sw < 40 ? '先確認哪些路段沒有實體人行道，再補畫標線' : '補上中斷的人行標線') + (r.pit ? '；檢查樹穴旁的路面' : '')}</td></tr>`).join('');
