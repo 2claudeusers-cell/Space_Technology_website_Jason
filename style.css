@@ -184,7 +184,9 @@ footer p{max-width:60em}
 .steps li b{display:block;font-size:1.05rem}
 #view button{font-weight:700}
 .allbtn{display:flex;align-items:center;gap:8px;border-top:2px solid var(--ink);margin-top:14px;padding-top:10px}
-.allbtn h3{margin:0 auto 0 0!important}
+.allbtn{cursor:pointer}
+.allbtn h3{margin:0!important}
+.allbtn input{width:18px;height:18px;margin:0;accent-color:var(--night)}
 .allbtn button{font:inherit;font-size:.88rem;color:var(--ink);background:#fff;border:1px solid #aeb8c1;border-radius:6px;padding:4px 12px;cursor:pointer;min-height:34px}
 .allbtn button:hover{border-color:var(--ink)}
 #layers h3{font-size:.88rem;color:var(--ink2);margin:14px 0 2px;font-weight:700}

@@ -132,11 +132,11 @@
       const l = document.createElement('label'); l.className = 'lay';
       l.innerHTML = `<input type="checkbox"${r[4] ? ' checked' : ''}><span class="sw ${r[1]}" style="--c:${r[2]}"></span><span>${esc(r[0])}</span>`;
       const inp = l.firstChild, apply = () => { if (view === v[0] && inp.checked) { r[3].addTo(map); if (r[5]) r[5](); } else r[3].remove(); };
-      inp.onchange = apply; box.append(l); ROWS[v[0]].push({ inp, apply });
+      inp.onchange = () => { apply(); syncAll(); }; box.append(l); ROWS[v[0]].push({ inp, apply });
     });
   });
-  const allSet = on => ROWS[view].forEach(r => { r.inp.checked = on; r.apply(); });
-  $('allon').onclick = () => allSet(true); $('alloff').onclick = () => allSet(false);
+  const syncAll = () => { const n = ROWS[view].filter(r => r.inp.checked).length, a = $('all'); a.checked = n === ROWS[view].length; a.indeterminate = n > 0 && !a.checked; };
+  $('all').onchange = e => { ROWS[view].forEach(r => { r.inp.checked = e.target.checked; r.apply(); }); syncAll(); };
 
   const bar = (l, v, max, c, u = '') => `<div class="bar" title="${l}：${v}${u}"><span>${l}</span><i><u style="width:${100 * v / max}%;--c:${c}"></u></i><b>${f(v)}${u}</b></div>`;
   const readout = () => {
@@ -160,7 +160,7 @@
     iso.clearLayers(); const g = L.geoJSON(z.g, { pane: 'area', renderer: areaR, interactive: false, style: { color: '#1b64be', weight: 2, fillColor: '#84b9f3', fillOpacity: .22 } }).addTo(iso);
     drawShops(); Object.values(ROWS).flat().forEach(r => r.apply());
     if (fit) map.fitBounds(view === 'have' ? g.getBounds() : L.geoJSON(D.village).getBounds().pad(view === 'car' ? .9 : .25), { padding: [12, 12], animate: false });
-    $('readout').innerHTML = readout();
+    $('readout').innerHTML = readout(); syncAll();
   };
   const seg = (id, items, cb) => items.forEach(([k, t]) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.textContent = t; b.onclick = () => { cb(k); update(true); }; $(id).append(b); });
   seg('view', VIEWS.map(v => [v[0], v[1]]), k => view = k);

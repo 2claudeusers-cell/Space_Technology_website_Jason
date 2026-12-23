@@ -21,7 +21,7 @@
   <p class="lead">下面是可以操作的地圖，從捷運萬隆站出發。照這三步看：</p>
   <ol class="steps">
     <li><b>選一張圖</b>「現在有的」「還缺的」或「開車的人」。</li>
-    <li><b>開關圖例</b>勾選想看的項目，也可以按全選或全不選。</li>
+    <li><b>開關圖例</b>勾選想看的項目。「圖例」旁邊的勾可以一次全開或全關。</li>
     <li><b>點地圖上的圖案</b>會跳出店名和說明。先點一下地圖，就能用滾輪縮放。</li>
   </ol>
   <div class="viewbar"><b>選一張圖</b><div class="seg" id="view" role="group" aria-label="選一張圖"></div><p class="note" id="viewnote"></p></div>
@@ -32,7 +32,7 @@
         <h3>時間</h3><div class="seg" id="time" role="group" aria-label="時間"></div>
       </div>
       <div class="readout" id="readout" aria-live="polite"></div>
-      <div class="allbtn"><h3>圖例</h3><button type="button" id="allon">全選</button><button type="button" id="alloff">全不選</button></div>
+      <label class="allbtn"><input type="checkbox" id="all" aria-label="圖例全部開啟或關閉"><h3>圖例</h3></label>
       <div id="layers"></div>
     </div>
     <div class="mapbox"><div id="map" role="application" aria-label="互動地圖"></div><div id="maphint">點一下地圖，就能用滾輪縮放</div></div>
