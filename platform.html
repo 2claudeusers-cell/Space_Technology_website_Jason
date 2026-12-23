@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>地圖平臺｜下班後的 15 分鐘</title>
-<meta name="description" content="十項圖資、步行與騎腳踏車等時圈，以及三個晚餐友善方案地點。">
+<title>互動地圖｜下班後的 15 分鐘</title>
+<meta name="description" content="三張互動地圖：現在有的、還缺的、開車的人，以及三個晚餐友善方案地點。">
 <link rel="stylesheet" href="lib/leaflet.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -12,32 +12,47 @@
 <a class="skip" href="#main">跳到主要內容</a>
 <nav class="nav" aria-label="主選單"><div class="wrap">
   <a class="brand" href="index.html">下班後的 15 分鐘</a>
-  <a href="index.html">首頁</a><a href="platform.html" aria-current="page">地圖平臺</a><a href="reflection.html">心得</a>
+  <a href="index.html">首頁</a><a href="platform.html" aria-current="page">互動地圖</a><a href="reflection.html">作者的話</a>
 </div></nav>
 
 <main id="main">
-<section style="padding-top:36px"><div class="wrap">
+<section id="mapsec" style="padding-top:36px"><div class="wrap">
   <h1 style="font-size:clamp(1.7rem,4vw,2.5rem)">15 分鐘內，買得到什麼？</h1>
-  <p class="lead">從捷運萬隆站出發。切換交通方式和時間，看範圍內的店家怎麼變化。</p>
+  <p class="lead">下面是可以操作的地圖，從捷運萬隆站出發。照這三步看：</p>
+  <ol class="steps">
+    <li><b>選一張圖</b>「現在有的」「還缺的」或「開車的人」。</li>
+    <li><b>開關圖例</b>勾選想看的項目，也可以按全選或全不選。</li>
+    <li><b>點地圖上的圖案</b>會跳出店名和說明。先點一下地圖，就能用滾輪縮放。</li>
+  </ol>
+  <div class="viewbar"><b>選一張圖</b><div class="seg" id="view" role="group" aria-label="選一張圖"></div><p class="note" id="viewnote"></p></div>
   <div class="mapgrid">
     <div class="side">
-      <h3>情境</h3><div class="seg" id="scene" role="group" aria-label="情境"></div>
-      <p class="note" id="scenenote">選一個情境，地圖會切換好交通方式、時間和圖層。</p>
-      <h3>交通方式</h3><div class="seg" id="mode" role="group" aria-label="交通方式"></div>
-      <h3>時間</h3><div class="seg" id="time" role="group" aria-label="時間"></div>
+      <div id="havectl">
+        <h3>交通方式</h3><div class="seg" id="mode" role="group" aria-label="交通方式"></div>
+        <h3>時間</h3><div class="seg" id="time" role="group" aria-label="時間"></div>
+      </div>
       <div class="readout" id="readout" aria-live="polite"></div>
-      <h3>十項圖資</h3><div id="layers"></div>
-      <h3>分析成果</h3><div id="layers2"></div>
+      <div class="allbtn"><h3>圖例</h3><button type="button" id="allon">全選</button><button type="button" id="alloff">全不選</button></div>
+      <div id="layers"></div>
     </div>
-    <div id="map" role="application" aria-label="互動地圖"></div>
+    <div class="mapbox"><div id="map" role="application" aria-label="互動地圖"></div><div id="maphint">點一下地圖，就能用滾輪縮放</div></div>
   </div>
   <p class="note" id="ybnote">YouBike 目前顯示 2026 年 12 月 22 日的站點資料。</p>
+  <p class="note">「餐廳與小吃」有沒有蔬菜，圖資分不出來，要到店裡看。「行道樹遮蔭」用人行道樹穴的位置代表行道樹，沒有計算建築物的影子。</p>
 </div></section>
 
-<section id="data"><div class="wrap">
-  <h2>十項圖資告訴我們什麼</h2>
-  <p>「兩里內」是萬隆里加萬祥里。「1 公里內」是從里界往外 1 公里的直線範圍，包含兩里內。</p>
-  <div class="scroll"><table id="tbl"><thead><tr><th>圖資</th><th class="n">兩里內</th><th class="n">1 公里內</th><th>發現</th><th>用在哪裡</th><th>來源</th></tr></thead><tbody></tbody></table></div>
+<section id="bridge"><div class="wrap">
+  <h2>從地圖到方案</h2>
+  <p class="lead">把「現在有的」和「還缺的」兩張圖放在一起看，會得到三件事。下面的晚餐三站，就是照這三件事設計的。</p>
+  <div class="links">
+    <div class="link"><div class="fig"><b>100%</b><span>兩里面積在超市或蔬果店<br>走路 5 分鐘範圍內</span></div>
+      <div><h3>買菜的店不缺，缺的是下班後買得到</h3><p>超市和蔬果店夠近，但走路 10 分鐘內到得了傳統市場的面積只有 <b id="b1"></b>。受訪者遇到的是傍晚品項賣完、要排隊、東西重。</p><p class="to">所以做 A 站行動買菜車、C 站生鮮取物櫃：把菜送到下班會經過的地方。</p></div></div>
+    <div class="link"><div class="fig"><b id="b2"></b><span>兩里面積走路 3 分鐘內<br>有便當自助餐</span></div>
+      <div><h3>有蔬菜的熟食，有些地方走不到</h3><p>「還缺的」那張圖上的紅色區域，走路 3 分鐘內沒有便當自助餐。外食的家庭想多吃蔬菜，選擇很少。</p><p class="to">所以做 B 站蔬菜熟食攤。加上 A、B 兩站後，比例會到 <b id="b3"></b>。</p></div></div>
+    <div class="link"><div class="fig"><b>公園</b><span>緊鄰里界就有好幾處<br>YouBike 站也密</span></div>
+      <div><h3>不用蓋新的，現有的空間就能用</h3><p>兩里內沒有市場用地，但公園就在住家旁邊，旁邊多半有 YouBike 站可以載重物。</p><p class="to">所以三站都設在公園和捷運站，不另外找地。</p></div></div>
+  </div>
+  <p><a class="btn" href="#mapsec" data-go="need">回到地圖，看「還缺的」那張圖</a></p>
 </div></section>
 
 <section id="plan"><div class="wrap">
@@ -78,7 +93,7 @@
 </div></section>
 </main>
 
-<footer><div class="wrap"><p>資料來源：政府資料開放平臺（政府資料開放授權條款第 1 版）、OpenStreetMap 貢獻者、國土測繪中心。等時圈與步行路線使用 QGIS 的 ORS Tools 外掛（openrouteservice）計算。</p></div></footer>
+<footer><div class="wrap"><p>資料來源：政府資料開放平臺（政府資料開放授權條款第 1 版）、OpenStreetMap 貢獻者、國土測繪中心。等時圈、走路範圍與步行路線使用 QGIS 的 ORS Tools 外掛（openrouteservice）計算。各項圖資的清單寫在專題報告裡。</p></div></footer>
 <script src="lib/leaflet.js"></script>
 <script src="data.js"></script>
 <script src="platform.js"></script>
