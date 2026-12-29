@@ -87,7 +87,7 @@ tr.pick td:first-child{box-shadow:inset 4px 0 var(--plan);padding-left:12px}
 .bar i u{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--c,var(--fresh));min-width:2px}
 .bar b{text-align:right;font-variant-numeric:tabular-nums}
 
-.flow{counter-reset:f;list-style:none;padding:0;margin:24px 0;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.flow{counter-reset:f;list-style:none;padding:0;margin:24px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .flow li{counter-increment:f;border-top:4px solid var(--fresh);padding-top:10px;font-size:.95rem;line-height:1.6}
 .flow li b{display:block;font-size:1.05rem}
 .flow li b::before{content:counter(f) ". "}
@@ -174,7 +174,9 @@ footer p{max-width:60em}
 #faq summary{cursor:pointer;font-weight:700;font-size:1.05rem}
 #faq details p{margin:.6em 0 0;color:var(--ink2)}
 #scene button{font-size:.9rem;padding:6px 10px}
-@media(max-width:860px){.herogrid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}}
+.cards.five{grid-template-columns:repeat(5,1fr)}
+@media(max-width:1100px){.cards.five{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:860px){.herogrid{grid-template-columns:1fr}.cards,.cards.five{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.cards{grid-template-columns:1fr}}
 
 /* 三張圖、操作步驟與銜接段落 */

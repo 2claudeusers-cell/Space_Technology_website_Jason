@@ -29,7 +29,6 @@
     [COOK, '便當自助餐', 'tri', K.cooked, 0, '有蔬菜可以選的熟食'],
     ['其他餐飲', '餐廳與小吃', '', '#a8642a', 4, '蔬菜多寡要看店家，圖資分不出來'],
     ['便利商店', '便利商店', '', '#2f9e6b', 4, '便利商店'],
-    ['早餐店', '早餐店', '', '#d4a514', 3.5, '傍晚多半沒開'],
     ['飲料店', '飲料店', '', '#b07cc6', 3.5, '買不到蔬菜'],
     ['其他食品零售', '其他食品店', '', '#8b98a5', 3, '麵包、零食、茶葉等'],
     ['其他綜合零售', '其他零售', '', '#b9c2ca', 3, '雜貨等']
@@ -75,7 +74,10 @@
   const parkPop = p => `<b>${esc(p[2])}</b><p>小型車 ${f(p[3])} 格</p><p>${esc(p[5])}</p><p>開放時間：${esc(p[6])}</p><p>${p[7] ? `離兩里的里界約 ${p[7]} 公尺` : '在兩里內'}</p>`;
   const parkL = k => group(D.parking.filter(p => p[4] === k), p => glyph(p, sq(k === '時' ? '#1b64be' : '#8b98a5', 'P'), parkPop(p)));
 
-  // 三張圖：[代號, 按鈕名稱, 說明, 圖層清單]。圖層：[小標題] 或 [名稱, 圖例形狀, 顏色, 圖層, 預設開, 開啟時要做的事]
+  const BUS = D.bus, PUR = '#6a3fa0';
+  const busPop = p => `<b>${esc(p[2])}</b><p>${esc(p[3])}</p><p>停靠 ${p[4].length} 條路線：${esc(p[4].join('、'))}</p>`;
+  const shopL = (k, html, word) => group(D.shops.filter(s => s[3] === k), s => glyph([s[0], s[1], s[2] || word], html, `<b>${esc(s[2] || word)}</b><p>${word}</p>`));
+  // 四張圖：[代號, 按鈕名稱, 說明, 圖層清單]。圖層：[小標題] 或 [名稱, 圖例形狀, 顏色, 圖層, 預設開, 開啟時要做的事]
   const VIEWS = [
     ['have', '現況設施', '現在有哪些買菜和吃飯的地方。切換交通方式和時間，看範圍內的店家怎麼變化。', [
       ['買菜'],
@@ -86,7 +88,7 @@
       ['便當自助餐（有蔬菜可以選）', 'tri', K.cooked, catL[COOK], 1], ['餐廳與小吃（蔬菜多寡看店家）', '', '#a8642a', catL['其他餐飲'], 1],
       ['便利商店', '', '#2f9e6b', catL['便利商店'], 0],
       ['其他店家'],
-      ['早餐店', '', '#d4a514', catL['早餐店'], 0], ['飲料店', '', '#b07cc6', catL['飲料店'], 0],
+      ['飲料店', '', '#b07cc6', catL['飲料店'], 0],
       ['其他食品店（麵包、零食等）', '', '#8b98a5', catL['其他食品零售'], 0], ['其他零售', '', '#b9c2ca', catL['其他綜合零售'], 0],
       ['交通與環境'],
       ['YouBike 站', '', K.bike, yb, 0, loadLive], ['捷運車站', 'sq', K.ink, group(D.mrt, s => glyph(s, sq(K.ink), `<b>${esc(s[2])}</b>`)), 1],
@@ -96,6 +98,20 @@
       ['宗教團體', '', K.temple, group(D.temple, s => dot(s, K.temple, 6, `<b>${esc(s[2])}</b><p>${esc(s[3])}</p>`)), 0],
       ['範圍'],
       ['從萬隆站出發的等時圈', 'sq', '#84b9f3', iso, 1], ['里界與人口', 'box', K.ink, mkVillage(), 1]
+    ]],
+    ['bus', '公車站牌', '搭公車回家的人，下車後走路 5 分鐘內買得到什麼。點站牌看停靠的路線。', [
+      ['公車'],
+      ['公車站牌', 'sq', PUR, group(BUS.stops, p => glyph(p, sq(PUR, '公'), busPop(p))), 1],
+      ['從站牌走路 5 分鐘的範圍', 'sq', '#c9b3e6', poly(BUS.iso, { color: PUR, weight: 1.5, fillColor: PUR, fillOpacity: .07 }), 1],
+      ['從捷運萬隆站走路 5 分鐘的範圍', 'box', '#1b64be', poly(D.walk[5].g, { color: '#1b64be', weight: 2.5, dashArray: '6 5', fillOpacity: 0 }), 1],
+      ['買菜'],
+      ['超市（營業登記）', 'sq', K.fresh, shopL('超級市場', sq(K.fresh), '超市'), 1],
+      ['蔬果店', '', K.fresh, group(D.shops.filter(s => s[3] === '蔬果零售'), s => dot(s, K.fresh, 6, `<b>${esc(s[2])}</b><p>蔬果店</p>`)), 1],
+      ['肉品水產店', '', '#6fb1f0', group(D.shops.filter(s => s[3] === '肉品水產零售'), s => dot(s, '#6fb1f0', 5, `<b>${esc(s[2])}</b><p>肉品水產店</p>`)), 0],
+      ['晚餐熟食'],
+      ['便當自助餐', 'tri', K.cooked, shopL(COOK, tri, COOK), 1],
+      ['範圍'],
+      ['捷運車站', 'sq', K.ink, group(D.mrt, s => glyph(s, sq(K.ink), `<b>${esc(s[2])}</b>`)), 1], ['里界與人口', 'box', K.ink, mkVillage(), 1]
     ]],
     ['need', '服務缺口', '哪些地方走不到，以及我們建議補在哪裡。紅色是走路 3 分鐘內沒有便當自助餐的地方。', [
       ['有蔬菜的熟食'],
@@ -119,6 +135,8 @@
       ['開車順路買菜'],
       ['超市（營業登記）', 'sq', K.fresh, group(D.shops.filter(s => s[3] === '超級市場'), s => glyph([s[0], s[1], s[2]], sq(K.fresh), `<b>${esc(s[2])}</b><p>超市</p>`)), 1],
       ['超級市場（市場處列管）', 'sq', K.deep, mkSuper(), 1], ['傳統市場（公有）', 'star', K.deep, mkMarket(), 1],
+      ['開車順路買熟食'],
+      ['便當自助餐', 'tri', K.cooked, shopL(COOK, tri, COOK), 1],
       ['範圍'],
       ['里界與人口', 'box', K.ink, mkVillage(), 1]
     ]]
@@ -146,11 +164,15 @@
     }
     if (view === 'car') {
       const a = D.parking, h = a.filter(p => p[4] === '時'), inn = a.filter(p => !p[7]);
-      return `<div>兩里和周邊 800 公尺內</div><div class="big">${a.length} 處停車場</div><div class="bars">${bar('可以臨停', h.length, a.length, '#1b64be', ' 處') + bar('只收月租', a.length - h.length, a.length, '#8b98a5', ' 處') + bar('在兩里內', inn.length, a.length, K.plan, ' 處')}</div><p class="note">兩里內只有 ${inn.length} 處，共 ${inn.reduce((s, p) => s + p[3], 0)} 格，其他都在里界外。受訪者 C 說車位難找，只能用租的。這裡不含路邊停車格和大樓自己的車位，也沒有即時的剩餘車位。</p>`;
+      return `<div>兩里和周邊 800 公尺內</div><div class="big">${a.length} 處停車場</div><div class="bars">${bar('可以臨停', h.length, a.length, '#1b64be', ' 處') + bar('只收月租', a.length - h.length, a.length, '#8b98a5', ' 處') + bar('在兩里內', inn.length, a.length, K.plan, ' 處')}</div><p class="note">兩里內只有 ${inn.length} 處，共 ${inn.reduce((s, p) => s + p[3], 0)} 格，其他都在里界外。受訪者 C 說車位難找，只能用租的。這裡不含路邊停車格和大樓自己的車位，也沒有即時的剩餘車位。</p><p class="note">從可以計時停車的停車場走路 3 分鐘內：${D.carshop.super15[1]} 家超市有 ${D.carshop.super15[0]} 家，走路 15 分鐘圈內的 ${D.carshop.cook15[1]} 家便當自助餐有 ${D.carshop.cook15[0]} 家，走路 10 分鐘圈內的 ${D.carshop.cook10[1]} 家便當自助餐只有 ${D.carshop.cook10[0]} 家。開車買菜停得到車，順路買熟食比較難。</p>`;
+    }
+    if (view === 'bus') {
+      const t = BUS.sum, m = BUS.mrt5, v = [['便當自助餐', t[1], K.cooked], ['蔬果店', t[3], K.fresh], ['肉品水產', t[4], '#6fb1f0'], ['超市', t[2], K.fresh], ['傳統市場', t[5], K.deep]], mx = Math.max(...v.map(x => x[1]));
+      return `<div>${BUS.by.length} 個公車站走路 5 分鐘內</div><div class="big">${f(t[0])} 家店</div><div class="bars">${v.map(x => bar(x[0], x[1], mx, x[2])).join('')}</div><p class="note">從捷運萬隆站出口走路 5 分鐘是 ${f(m[0])} 家店，超市 ${m[2]} 家，便當自助餐 ${m[1]} 家。搭公車可以選在不同的站下車，超市的選擇比較多，便當自助餐只多 ${t[1] - m[1]} 家。</p><p class="note">兩里和里界旁共 ${BUS.stops.length} 支站牌，${BUS.routes} 條路線停靠，都在羅斯福路和興隆路上，里的內部沒有站牌。這裡只算站牌周邊的店，沒有算班次和等車的時間。</p>`;
     }
     const c = D.counts[mode + time], word = mode === 'walk' ? '走路' : '騎腳踏車';
     const v = [['便當自助餐', c[COOK], K.cooked], ['蔬果店', c['蔬果零售'], K.fresh], ['肉品水產', c['肉品水產零售'], '#6fb1f0'], ['超市', c['超級市場'], K.fresh], ['傳統市場', c._market, K.deep]], mx = Math.max(...v.map(x => x[1]));
-    return `<div>${word} ${time} 分鐘內</div><div class="big">${f(c.total)} 家店</div><div class="bars">${v.map(x => bar(x[0], x[1], mx, x[2])).join('')}</div><p class="note">其餘是餐廳、小吃、飲料店、早餐店、超商等。超市依營業登記計算，和市場處列管的超級市場不同。${mode === 'bike' ? '騎腳踏車範圍跨到新北市，但只計算臺北市的店，數字偏低。地圖只畫兩里附近的店。' : ''}</p>`;
+    return `<div>${word} ${time} 分鐘內</div><div class="big">${f(c.total)} 家店</div><div class="bars">${v.map(x => bar(x[0], x[1], mx, x[2])).join('')}</div><p class="note">其餘是餐廳、小吃、飲料店、超商等。早餐店只在早上營業，下班後用不到，沒有列入。超市依營業登記計算，和市場處列管的超級市場不同。${mode === 'bike' ? '騎腳踏車範圍跨到新北市，但只計算臺北市的店，數字偏低。地圖只畫兩里附近的店。' : ''}</p>`;
   };
   const update = fit => {
     const z = D[mode][time];
@@ -159,7 +181,7 @@
     $('havectl').hidden = view !== 'have';
     iso.clearLayers(); const g = L.geoJSON(z.g, { pane: 'area', renderer: areaR, interactive: false, style: { color: '#1b64be', weight: 2, fillColor: '#84b9f3', fillOpacity: .22 } }).addTo(iso);
     drawShops(); Object.values(ROWS).flat().forEach(r => r.apply());
-    if (fit) map.fitBounds(view === 'have' ? g.getBounds() : L.geoJSON(D.village).getBounds().pad(view === 'car' ? .9 : .25), { padding: [12, 12], animate: false });
+    if (fit) map.fitBounds(view === 'have' ? g.getBounds() : L.geoJSON(D.village).getBounds().pad(view === 'car' ? .9 : view === 'bus' ? .45 : .25), { padding: [12, 12], animate: false });
     $('readout').innerHTML = readout(); syncAll();
   };
   const seg = (id, items, cb) => items.forEach(([k, t]) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.textContent = t; b.onclick = () => { cb(k); update(true); }; $(id).append(b); });
@@ -181,5 +203,5 @@
   $('serve').textContent = Math.round(100 * D.cover.serve300 / D.cover.n) + '%';
   $('routes').tBodies[0].innerHTML = D.routes.map(r => `<tr><td>萬隆站到${r.to}</td><td class="n">${r.m} 公尺</td><td class="n">約 ${Math.round(r.min)} 分鐘</td><td class="n">${r.sw}%</td><td class="n">${r.pit} 處</td><td>${(r.sw < 40 ? '先確認哪些路段沒有實體人行道，再補畫標線' : '補上中斷的人行標線') + (r.pit ? '' : '；沿線沒有行道樹遮蔭')}</td></tr>`).join('');
   $('cand').tBodies[0].innerHTML = D.cand.map(c => { const s = D.sites.find(x => x[2] === c['名稱']); return `<tr${s ? ' class="pick"' : ''}><td>${c['排名']}. ${c['名稱']}${s ? `（入選 ${s[3]}）` : ''}</td><td class="n">${c['總分'].toFixed(1)}</td><td class="n">${c['服務門牌']}</td><td class="n">${c['距自助餐']} 公尺</td><td class="n">${c['距YouBike']} 公尺</td><td class="n">${c['樹穴數']}</td></tr>`; }).join('');
-  $('shots').innerHTML = ['研究範圍與人口', '走路 15 分鐘內的買菜與熟食店家', '步行等時圈', '騎腳踏車等時圈', '買菜路線、人行道與樹穴', '候選地點評分（遮蔭多加分的版本）'].map((t, i) => `<figure><a href="maps/map${i + 1}.png"><img src="maps/map${i + 1}.png" alt="QGIS 地圖：${t}" loading="lazy" width="1637" height="1158"></a><figcaption>圖 ${i + 1}　${t}</figcaption></figure>`).join('');
+  $('shots').innerHTML = ['研究範圍與人口', '走路 15 分鐘內的買菜與熟食店家', '步行等時圈', '騎腳踏車等時圈', '買菜路線、人行道與樹穴', '候選地點評分（遮蔭多加分的版本）', '公車站牌走路 5 分鐘的範圍', '計時停車場走路 3 分鐘的範圍'].map((t, i) => `<figure><a href="maps/map${i + 1}.png"><img src="maps/map${i + 1}.png" alt="QGIS 地圖：${t}" loading="lazy" width="1637" height="1158"></a><figcaption>圖 ${i + 1}　${t}</figcaption></figure>`).join('');
 })();

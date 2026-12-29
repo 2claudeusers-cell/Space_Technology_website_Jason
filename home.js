@@ -3,7 +3,9 @@
   const V = {
     shops15: f(C.walk15.total), shops10: f(C.walk10.total), market10: C.walk10._market + ' 處',
     cooked10: C.walk10['便當自助餐'], cookedpct: Math.round(100 * C.walk10['便當自助餐'] / C.walk10.total) + '%',
-    yb10: C.walk10._youbike, park10: C.walk10._park, cookedin: D.in['便當自助餐'], doors: f(D.cover.n)
+    yb10: C.walk10._youbike, park10: C.walk10._park, cookedin: D.in['便當自助餐'], doors: f(D.cover.n),
+    busn: D.bus.by.length, bussuper: D.bus.sum[2], buscook: D.bus.sum[1], mrtsuper: D.bus.mrt5[2], cookbike10: C.bike10['便當自助餐'],
+    carsuper: D.carshop.super15[1], carcookall: D.carshop.cook10[1], carcook: D.carshop.cook10[0]
   };
   document.querySelectorAll('[data-v]').forEach(e => e.textContent = V[e.dataset.v]);
 
